@@ -123,6 +123,11 @@ class TestFasta(unittest.TestCase):
         fa.revcomp()
         self.assertEqual(fa, sequences.Fasta('ID', 'nacgtNACGT'))
 
+    def test_revcomp_ambiguous_bases(self):
+        fa = sequences.Fasta('ID', 'RYKMBDHVSWN')
+        fa.revcomp()
+        self.assertEqual(fa.seq, 'NWSBDHVKMRY')
+
     def test_gaps(self):
         '''gaps() should find the gaps in a sequence correctly'''
         test_seqs = [sequences.Fasta('ID', 'ACGT'),
@@ -628,6 +633,11 @@ class TestFastq(unittest.TestCase):
         fq = sequences.Fastq('ID', 'ACGTNacgtn', '1234567890')
         fq.revcomp()
         self.assertEqual(fq, sequences.Fastq('ID', 'nacgtNACGT', '0987654321'))
+
+    def test_revcomp_ambiguous_bases(self):
+        fq = sequences.Fastq('ID', 'rkb', '123')
+        fq.revcomp()
+        self.assertEqual(fq, sequences.Fastq('ID', 'vmy', '321'))
 
     def test_trim_Ns(self):
         '''trim_Ns() should do the right trimming of a fastq sequence'''

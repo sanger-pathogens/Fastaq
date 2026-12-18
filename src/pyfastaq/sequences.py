@@ -214,7 +214,10 @@ class Fasta:
 
     def revcomp(self):
         '''Reverse complements the sequence'''
-        self.seq = self.seq.translate(str.maketrans("ATCGatcg", "TAGCtagc"))[::-1]
+        self.seq = self.seq.translate(str.maketrans(
+            "ATCGRYKMBVDHatcgrykmbvdh",
+            "TAGCYRMKVBHDtagcyrmkvbhd"
+        ))[::-1]
 
     def is_all_Ns(self, start=0, end=None):
         '''Returns true if the sequence is all Ns (upper or lower case)'''
