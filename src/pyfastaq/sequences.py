@@ -269,7 +269,7 @@ class Fasta:
         gaps = []
         regex = re.compile('N+', re.IGNORECASE)
         for m in regex.finditer(self.seq):
-             if m.span()[1] - m.span()[0] + 1 >= min_length:
+             if m.end() - m.start() >= min_length:
                  gaps.append(intervals.Interval(m.span()[0], m.span()[1] - 1))
         return gaps
 
