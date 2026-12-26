@@ -424,7 +424,7 @@ class Fasta:
 
     def trim(self, start, end):
         '''Removes first 'start'/'end' bases off the start/end of the sequence'''
-        self.seq = self.seq[start:len(self.seq) - end]
+        self.seq = self.seq[start:max(0, len(self.seq) - end)]
 
     # qual_scores should be a list of quality scores
     def to_Fastq(self, qual_scores):
@@ -624,7 +624,7 @@ class Fastq(Fasta):
     def trim(self, start, end):
         '''Removes first 'start'/'end' bases off the start/end of the sequence'''
         super().trim(start, end)
-        self.qual = self.qual[start:len(self.qual) - end]
+        self.qual = self.qual[start:max(0, len(self.qual) - end)]
 
     def to_Fasta_and_qual(self):
         quals = [ord(x) - 33 for x in self.qual]
