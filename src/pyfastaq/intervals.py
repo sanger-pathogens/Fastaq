@@ -92,16 +92,18 @@ def intersection(l1, l2):
 def merge_overlapping_in_list(l):
     '''Sorts list, merges any overlapping intervals, and also adjacent intervals. e.g.
        [0,1], [1,2] would be merge to [0,.2].'''
-    i = 0
+    if not l:
+        return
     l.sort()
-
-    while i < len(l) - 1:
-        u = l[i].union(l[i+1])
-        if u is not None:
-            l[i] = u
-            l.pop(i+1)
+    write = 0
+    for read in range(1, len(l)):
+        merged = l[write].union(l[read])
+        if merged is None:
+            write += 1
+            l[write] = l[read]
         else:
-            i += 1
+            l[write] = merged
+    del l[write + 1:]
 
 
 def remove_contained_in_list(l):
