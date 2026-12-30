@@ -479,7 +479,8 @@ class Fasta:
 
         Returns:
             float: GC content calculated as the number of G, C, and S divided
-            by the number of (non-N) bases (length).
+            by the number of (non-N) bases (length). Returns NaN when
+            no non-N bases are available.
 
         """
         gc_total = 0.0
@@ -497,6 +498,8 @@ class Fasta:
                 if base in accepted_bases:  # S is a G or C
                     gc_total += count
 
+        if not num_bases:
+            return float("nan")
         gc_content = gc_total / num_bases
 
         if not as_decimal:  # return as percentage
